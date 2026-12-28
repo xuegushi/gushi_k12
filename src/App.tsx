@@ -28,6 +28,8 @@ const PoemPuzzle = lazy(() => import('./pages/PoemPuzzle'))
 const PoemFindWrong = lazy(() => import('./pages/PoemFindWrong'))
 const PoemChainLink = lazy(() => import('./pages/PoemChainLink'))
 const PoemGuessWho = lazy(() => import('./pages/PoemGuessWho'))
+const PoetFootprints = lazy(() => import('./pages/PoetFootprints'))
+const PoetFootprintsDetail = lazy(() => import('./pages/PoetFootprintsDetail'))
 const GameRecords = lazy(() => import('./pages/GameRecords'))
 
 function Loading() {
@@ -77,6 +79,8 @@ export default function App() {
           <Route path="/games/poem-find-wrong" element={<PoemFindWrong />} />
           <Route path="/games/poem-chain-link" element={<PoemChainLink />} />
           <Route path="/games/poem-guess-who" element={<PoemGuessWho />} />
+          <Route path="/games/poet-footprints" element={<PoetFootprints />} />
+          <Route path="/games/poet-footprints/:name" element={<PoetFootprintsDetail />} />
           <Route path="/game-records" element={<GameRecords />} />
           <Route path="/users" element={<Users />} />
         </Routes>

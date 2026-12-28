@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react'
 import { Volume2, Sparkles, Copy, BookText, Hash, Grid3X3, BookOpen } from 'lucide-react'
 import { useSelectionStore } from '../store/selection'
 import { getCharInfo, getPhrasePinyin, type CharDetail } from '../lib/character'
+import { loadHanziCharData } from '../lib/hanzi'
 
 interface SelectionState {
   text: string
@@ -81,6 +82,7 @@ export default function TextSelectionToolbar() {
         strokeColor: '#333', radicalColor: '#e74c3c',
         showOutline: true, showCharacter: false,
         delayBetweenStrokes: 300, delayBetweenLoops: 2000,
+        charDataLoader: loadHanziCharData,
       })
       writerRef.current = writer
     })()

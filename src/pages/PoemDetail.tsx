@@ -176,7 +176,7 @@ export default function PoemDetail() {
               })}
             </div>}
           {p.author_info && AuthorInfo(poem)}
-          {p.translation ? TextBlock(p.translation, '译文', 'emerald') : (
+          {p.translation && p.translation.length ? TextBlock(p.translation, '译文', 'emerald') : (
             <div className="rounded-xl border bg-card p-4">
               <div className="flex items-center justify-between mb-2">
                 <h3 className="text-sm font-medium text-muted-foreground flex items-center gap-1.5">
@@ -279,13 +279,18 @@ function MarkdownBlock({ content }: { content: string }) {
   )
 }
 
-function TextBlock(content: string, label: string, _color: string) {
+function TextBlock(content: string | string[], label: string, _color: string) {
+  var items = (Array.isArray(content) ? content : [content]).filter(function(s) { return s && s.trim() })
   return (
     <div className="rounded-xl border bg-card p-4 lg:p-5">
       <h3 className="text-sm font-medium mb-2 flex items-center gap-1.5 text-muted-foreground">
         <BookOpen className="h-4 w-4 text-emerald-500" /> {label}
       </h3>
-      <MarkdownBlock content={content} />
+      <div className="space-y-2">
+        {items.map(function(item, i) {
+          return <MarkdownBlock key={i} content={item} />
+        })}
+      </div>
     </div>
   )
 }
@@ -300,7 +305,7 @@ function CollapseBlock(content: string, label: string, _color: string) {
         <ChevronDown className="h-4 w-4 text-foreground/60 shrink-0" />
       </summary>
       <div className="px-4 lg:px-5 pb-4 lg:pb-5">
-        <MarkdownBlock content={content} />
+        <MarkdownBlock content={content.replace(/\r/g, '').replace(/\n+/g, '\n\n')} />
       </div>
     </details>
   )

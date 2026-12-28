@@ -6,7 +6,7 @@ import { db } from '../lib/db'
 import { chat, getPlatforms, fetchModels } from '../lib/ai'
 import { Send, Square, Loader2, Sparkles, Volume2, Copy, Check, Trash2, X, AlertTriangle, Cpu } from 'lucide-react'
 
-const PLATFORM_LABELS: Record<string, string> = { qwen: '通义千问', deepseek: 'DeepSeek', kimi: 'Kimi', minimax: 'MiniMax' }
+const PLATFORM_LABELS: Record<string, string> = { qwen: '通义千问', deepseek: 'DeepSeek', kimi: 'Kimi', minimax: 'MiniMax', mimo: '小米 MiMo', zhipu: '智谱 GLM', doubao: '豆包（火山方舟）', siliconflow: '硅基流动', hunyuan: '腾讯混元', qianfan: '百度千帆', spark: '讯飞星火' }
 
 export default function AIAssistant() {
   var poemContext = useSelectionStore(s => s.poemContext)

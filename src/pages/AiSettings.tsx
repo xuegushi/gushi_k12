@@ -76,7 +76,7 @@ export default function AiSettings() {
 
   var totalPages = Math.ceil(logTotal / pageSize)
   var platformName = function(id: string) {
-    return ({ qwen: '通义千问', deepseek: 'DeepSeek', kimi: 'Kimi', minimax: 'MiniMax' } as any)[id] || id
+    return ({ qwen: '通义千问', deepseek: 'DeepSeek', kimi: 'Kimi', minimax: 'MiniMax', mimo: '小米 MiMo', zhipu: '智谱 GLM', doubao: '豆包（火山方舟）', siliconflow: '硅基流动', hunyuan: '腾讯混元', qianfan: '百度千帆', spark: '讯飞星火' } as any)[id] || id
   }
 
   var saveKey = async function(platform: string) {

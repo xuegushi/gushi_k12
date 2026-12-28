@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import { useStore } from '../store'
 import { chat } from '../lib/ai'
 import { db } from '../lib/db'
+import { loadHanziCharData } from '../lib/hanzi'
 import { Wrench, Languages, Volume2, PenTool, ArrowLeftRight, BookOpen, SpellCheck, ScrollText } from 'lucide-react'
 import PinyinPanel from './PinyinPanel'
 import PoemAnalysisPanel from './PoemAnalysisPanel'
@@ -477,6 +478,7 @@ function HandwritingPanel() {
         strokeColor: '#333', radicalColor: '#e74c3c',
         showOutline: true, showCharacter: false,
         delayBetweenStrokes: 300, delayBetweenLoops: 2000,
+        charDataLoader: loadHanziCharData,
       })
       writerRef.current = writer
     })()

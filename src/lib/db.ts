@@ -22,7 +22,7 @@ export interface Poem {
   author: string
   dynasty: string
   content: string[]
-  translation: string
+  translation: string[]
   annotation: string
   appreciation: string
   background: string
@@ -76,7 +76,7 @@ export interface Favorite {
 export interface AiConfig {
   id?: number
   userId: number
-  platform: 'qwen' | 'deepseek' | 'kimi' | 'minimax'
+  platform: 'qwen' | 'deepseek' | 'kimi' | 'minimax' | 'mimo' | 'zhipu' | 'doubao' | 'siliconflow' | 'hunyuan' | 'qianfan' | 'spark'
   apiKey: string
   model?: string
   availModels?: string[]
