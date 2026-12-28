@@ -83,9 +83,28 @@ jobs:
           path: artifacts
           pattern: gushi-k12-*
 
+      - name: Extract release notes
+        run: |
+          VERSION=${GITHUB_REF_NAME#v}
+          FILE=changelog/v${VERSION%%.*}.md
+          if [ ! -f "$FILE" ]; then
+            echo "::error::缺少 $FILE，请先补充本版本的 changelog"
+            exit 1
+          fi
+          awk -v ver="$VERSION" '
+            /^## / { flag = ($2 == "v"ver); if (flag) print; next }
+            flag { print }
+          ' "$FILE" > release-notes.md
+          if [ ! -s release-notes.md ]; then
+            echo "::error::$FILE 中没有 '## v$VERSION' 段落，请先补充"
+            exit 1
+          fi
+          echo "release 正文："
+          cat release-notes.md
+
       - name: Create release and upload assets
         uses: softprops/action-gh-release@v2
         with:
           draft: true
-          body_path: CHANGELOG.md
+          body_path: release-notes.md
           files: artifacts/**/*
