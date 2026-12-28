@@ -1,6 +1,6 @@
 [package]
 name = "gushi-k12"
-version = "0.1.16"
+version = "0.1.17"
 description = "K12古诗学习-离线版"
 authors = ["xuegushi"]
 edition = "2021"
